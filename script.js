@@ -7,3 +7,24 @@ let computerScore = 0;
 let humanChoice;
 let computerChoice;
 
+// get the computer's choice
+function getComputerChoice() {
+    // picks a number randomly between 1-3
+    const randomChoice = Math.floor(Math.random() * 3) + 1;
+
+    //stores the computer's choice
+    let computerPick;
+
+    // 1 = Rock 2 = Paper 3 = Scisssor
+    if (randomChoice == 1) {
+        computerPick = "ROCK";
+    }
+    else if (randomChoice == 2) {
+        computerPick = "PAPER";
+    }
+    else {
+        computerPick = "SCISSORS";
+    }
+    return computerPick;
+}
+
