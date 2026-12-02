@@ -28,3 +28,10 @@ function getComputerChoice() {
     return computerPick;
 }
 
+// get the user choice
+function getHumanChoice() {
+    // ask and stores the user choice in Uppercase and remove extra whitespace
+    let humanPick = prompt("ROCK, PAPER, SCISSORS: ").toUpperCase().trim();
+    return humanPick;
+}
+
