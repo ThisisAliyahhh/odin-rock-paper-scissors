@@ -35,3 +35,32 @@ function getHumanChoice() {
     return humanPick;
 }
 
+// set computerChoice and humanChoice to store the values from getComputerChoice and getHumanChoice respectively 
+computerChoice = getComputerChoice();
+humanChoice = getHumanChoice();
+
+function playRound (computerChoice, humanChoice) {
+    console.log(`Computer: ${computerChoice}`);
+    console.log(`Human: ${humanChoice}`);
+
+    if (computerChoice == humanChoice) {
+        return "Oops! It is a draw";
+    }
+    else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
+        computerScore += 1;
+        return "You lose! Scissors beats Paper";
+    }
+    else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
+        computerScore += 1;
+        return "You lose! Rock beats Scissors";
+    }
+    else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
+        computerScore += 1;
+        return "You lose! Paper beats Scissors";
+    }
+    else {
+        humanScore += 1;
+        return "Yayyy! You win"
+    }
+}
+
