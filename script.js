@@ -84,7 +84,8 @@ function playGame(playRound, computerChoice, humanChoice) {
         return "WINNER";
     }
     else {
-        return "TRY AGAIN";
+        return "COMPUTER WINS. TRY AGAIN";
     }
 }
 
+console.log(playGame(playRound, getComputerChoice, getHumanChoice));
