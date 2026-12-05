@@ -35,32 +35,56 @@ function getHumanChoice() {
     return humanPick;
 }
 
-// set computerChoice and humanChoice to store the values from getComputerChoice and getHumanChoice respectively 
-computerChoice = getComputerChoice();
-humanChoice = getHumanChoice();
 
 function playRound (computerChoice, humanChoice) {
-    console.log(`Computer: ${computerChoice}`);
-    console.log(`Human: ${humanChoice}`);
+    
+    // set computer and human to store the values from getComputerChoice and getHumanChoice respectively when it is call 
+    let computer = computerChoice();
+    let human = humanChoice();
+    console.log(`Computer: ${computer}`);
+    console.log(`Human: ${human}`);
 
-    if (computerChoice == humanChoice) {
+    if (computer == human) {
+        console.log(`Computer: ${computerScore} Human: ${humanScore}`)
         return "Oops! It is a draw";
     }
-    else if (computerChoice == "SCISSORS" && humanChoice == "PAPER") {
+    else if (computer == "SCISSORS" && human == "PAPER") {
         computerScore += 1;
+        console.log(`Computer: ${computerScore} Human: ${humanScore}`)
         return "You lose! Scissors beats Paper";
     }
-    else if (computerChoice == "ROCK" && humanChoice == "SCISSORS") {
+    else if (computer == "ROCK" && human == "SCISSORS") {
         computerScore += 1;
+        console.log(`Computer: ${computerScore} Human: ${humanScore}`)
         return "You lose! Rock beats Scissors";
     }
-    else if (computerChoice == "PAPER" && humanChoice == "ROCK") {
+    else if (computer == "PAPER" && human == "ROCK") {
         computerScore += 1;
+        console.log(`Computer: ${computerScore} Human: ${humanScore}`)
         return "You lose! Paper beats Scissors";
     }
     else {
         humanScore += 1;
+        console.log(`Computer: ${computerScore} Human: ${humanScore}`)
         return "Yayyy! You win"
+    }
+}
+
+function playGame(playRound, computerChoice, humanChoice) {
+    playRound(computerChoice, humanChoice);
+    playRound(computerChoice, humanChoice);
+    playRound(computerChoice, humanChoice);
+    playRound(computerChoice, humanChoice);
+    playRound(computerChoice, humanChoice);
+    
+    if (humanScore == computerScore) {
+        return "DRAW";
+    }
+    else if (humanScore > computerScore){
+        return "WINNER";
+    }
+    else {
+        return "TRY AGAIN";
     }
 }
 
